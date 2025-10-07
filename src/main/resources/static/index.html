@@ -637,6 +637,44 @@
           font-size: 16px;
         }
       }
+
+      /* === GALERÍA RESPONSIVE === */
+      .container img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 8px;
+        object-fit: cover;
+      }
+
+      /* si tus imágenes están dentro de un div o section, usá grid */
+      .container .card.hero + img,
+      .container .card.hero + div img {
+        max-width: 100%;
+        height: auto;
+      }
+
+      /* versión moderna: si están en un contenedor (por ej. .gallery o .section) */
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 10px;
+      }
+
+      .gallery-grid img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 10px;
+      }
+
+      /* en pantallas angostas: columnas más chicas */
+      @media (max-width: 600px) {
+        .gallery-grid {
+          gap: 6px;
+          grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        }
+      }
     </style>
   </head>
 
@@ -703,6 +741,19 @@
           <audio id="audio" preload="metadata">
             <source src="BetterTogether.mp3" type="audio/mpeg" />
           </audio>
+        </div>
+      </div>
+
+      <!-- GALERÍA -->
+      <div class="section card gallery">
+        <h3 class="h2 center">Nuestros momentos</h3>
+        <div class="gallery-grid">
+          <div class="tile">
+            <img src="image1.jpeg" alt="Foto 1" loading="lazy" />
+          </div>
+          <div class="tile">
+            <img src="image2.jpeg" alt="Foto 2" loading="lazy" />
+          </div>
         </div>
       </div>
 
@@ -1057,7 +1108,6 @@ END:VCALENDAR`;
       const formRSVP = document.querySelector("#rsvp form");
       const inNombre = document.getElementById("in-nombre");
       const inApellido = document.getElementById("in-apellido");
-      
 
       const btnSubmit = formRSVP.querySelector(".submit");
 
