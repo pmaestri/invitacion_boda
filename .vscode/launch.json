@@ -1,0 +1,24 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-Application<spring-invitados>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.example.invitados.Application",
+            "projectName": "spring-invitados",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-Application<spring-invitados>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.codeteam.invitados.Application",
+            "projectName": "spring-invitados",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}
